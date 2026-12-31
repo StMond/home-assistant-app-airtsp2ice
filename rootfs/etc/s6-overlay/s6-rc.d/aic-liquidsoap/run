@@ -1,0 +1,10 @@
+#!/command/with-contenv bash
+set -euo pipefail
+source /run/aic/runtime.env
+export AIC_SOURCE_PASSWORD="$SOURCE_PW"
+# Icecast must accept connections before Liquidsoap publishes the mount.
+for i in $(seq 1 60); do
+  if (echo > /dev/tcp/127.0.0.1/"$ICE_PORT") 2>/dev/null; then break; fi
+  sleep 1
+done
+exec liquidsoap /run/aic/airplay.liq

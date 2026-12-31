@@ -1,0 +1,5 @@
+#!/command/with-contenv bash
+set -euo pipefail
+source /run/aic/runtime.env
+export AIC_ART_PORT="$ART_PORT" AIC_ICE_PORT="$ICE_PORT" AIC_MOUNT="$MOUNT"
+exec python3 -u /app/art_proxy.py

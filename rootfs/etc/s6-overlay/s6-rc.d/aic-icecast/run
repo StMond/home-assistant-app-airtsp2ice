@@ -1,0 +1,4 @@
+#!/command/with-contenv bash
+set -euo pipefail
+source /run/aic/runtime.env
+exec icecast2 -c /run/aic/icecast.xml

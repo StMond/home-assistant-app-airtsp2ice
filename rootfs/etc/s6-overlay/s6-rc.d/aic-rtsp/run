@@ -1,0 +1,5 @@
+#!/command/with-contenv bash
+set -euo pipefail
+source /run/aic/runtime.env
+if ! jq -e '[.relays[] | select(.enabled == true)] | length > 0' /run/aic/rtsp-options.json >/dev/null; then exec sleep infinity; fi
+exec /app/rtsp_run.sh

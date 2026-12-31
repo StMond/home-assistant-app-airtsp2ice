@@ -1,0 +1,5 @@
+#!/command/with-contenv bashio
+set -euo pipefail
+source /run/aic/runtime.env
+export RTSP_ART_PORT="$(bashio::config rtsp_art_port 8002)"
+exec python3 -u /app/rtsp_metadata.py

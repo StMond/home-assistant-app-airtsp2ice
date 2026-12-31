@@ -1,0 +1,76 @@
+name: AiRTSP2Ice
+version: "1.0.0"
+slug: airtsp2ice
+description: AirPlay and RTSP audio with sensor metadata and camera covers via Icecast
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: services
+boot: auto
+host_network: true
+host_dbus: true
+homeassistant_api: true
+options:
+  airplay_name: "Musik"
+  icecast_port: 8000
+  mount: "musik.mp3"
+  bitrate: 128
+  art_port: 8001
+  ignore_volume: true
+  own_mdns: false
+  icecast_admin_user: "admin"
+  icecast_admin_password: ""
+  icecast_source_password: ""
+  rtsp_art_port: 8002
+  rtsp_defaults:
+    codec: mp3
+    bitrate: 64k
+    sample_rate: 48000
+    channels: 2
+    rtsp_transport: tcp
+    reconnect_delay: 5
+    loglevel: warning
+  rtsp_relays: []
+schema:
+  airplay_name: str
+  icecast_port: port
+  mount: match(^[A-Za-z0-9._-]+$)
+  bitrate: list(96|128|192|256)
+  art_port: port
+  ignore_volume: bool
+  own_mdns: bool
+  icecast_admin_user: match(^[A-Za-z0-9._-]+$)?
+  icecast_admin_password: password?
+  icecast_source_password: password?
+  rtsp_art_port: port
+  rtsp_defaults:
+    codec: list(mp3|aac|opus)
+    bitrate: str
+    sample_rate: int(8000,192000)
+    channels: int(1,2)
+    rtsp_transport: list(tcp|udp|http|udp_multicast)
+    reconnect_delay: int(1,300)
+    loglevel: list(quiet|panic|fatal|error|warning|info|verbose|debug)
+  rtsp_relays:
+    - name: str
+      enabled: bool
+      input_url: str
+      input_username: str?
+      input_password: password?
+      input_query: str?
+      mount: str
+      codec: list(mp3|aac|opus)?
+      bitrate: str?
+      sample_rate: int(8000,192000)?
+      channels: int(1,2)?
+      rtsp_transport: list(tcp|udp|http|udp_multicast)?
+      server_name: str?
+      server_description: str?
+      sensor_entity: str?
+      cover_camera: str?
+      cover_url: url?
+      cover_interval: int(2,3600)?
+      cover_resolution: int(128,1280)?
+      cover_quality: int(20,95)?
+      cover_max_kb: int(16,1024)?

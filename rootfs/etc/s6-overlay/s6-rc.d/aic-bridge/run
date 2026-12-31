@@ -1,0 +1,6 @@
+#!/command/with-contenv bash
+set -euo pipefail
+source /run/aic/runtime.env
+export META_PIPE ICECAST_PORT="$ICE_PORT" ICECAST_MOUNT="$MOUNT" \
+ ICECAST_ADMIN_USER="$ADMIN_USER" ICECAST_ADMIN_PASSWORD="$ADMIN_PW" IDLE_TEXT="$AIRPLAY_NAME"
+exec python3 /app/bridge.py

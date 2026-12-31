@@ -1,0 +1,5 @@
+#!/command/with-contenv bash
+set -euo pipefail
+source /run/aic/runtime.env
+if [ -n "${AIC_NO_SHAIRPORT:-}" ]; then exec sleep infinity; fi
+exec shairport-sync -c /run/aic/shairport-sync.conf

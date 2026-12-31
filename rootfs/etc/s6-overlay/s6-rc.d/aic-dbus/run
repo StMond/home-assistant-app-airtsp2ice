@@ -1,0 +1,7 @@
+#!/command/with-contenv bash
+set -euo pipefail
+source /run/aic/runtime.env
+if [ "$OWN_MDNS" != true ]; then exec sleep infinity; fi
+mkdir -p /run/dbus
+rm -f /run/dbus/pid
+exec dbus-daemon --system --nofork --nopidfile

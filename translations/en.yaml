@@ -1,0 +1,33 @@
+name: AiRTSP2Ice
+description: Stream AirPlay audio and track metadata as MP3 internet radio via Icecast.
+configuration:
+  airplay_name:
+    name: AirPlay receiver name
+    description: Name shown in Music Assistant and on AirPlay clients; also used as the Icecast station name.
+  icecast_port:
+    name: Icecast port
+    description: HTTP port for the radio stream (default 8000).
+  mount:
+    name: Stream mountpoint
+    description: Stream filename, for example musik.mp3 for /musik.mp3.
+  art_port:
+    name: Artwork stream port
+    description: HTTP port for the experimental ID3/APIC and ICY stream.
+  bitrate:
+    name: MP3 bitrate (kbit/s)
+    description: Higher bitrates use more bandwidth.
+  ignore_volume:
+    name: Ignore AirPlay volume
+    description: Ignore Music Assistant volume changes and control volume on the radio.
+  own_mdns:
+    name: Start internal Avahi service
+    description: Enable only if the AirPlay receiver is not discovered and the host does not provide working mDNS.
+  icecast_admin_user:
+    name: Icecast admin username
+    description: Username for the Icecast admin interface (default admin).
+  icecast_admin_password:
+    name: Icecast admin password
+    description: Leave empty to generate a random password on each startup.
+  icecast_source_password:
+    name: Icecast source password
+    description: Password for external stream publishers using username source; leave empty to prevent external access.

@@ -1,0 +1,33 @@
+name: AiRTSP2Ice
+description: AirPlay-Audio mit Titelinformationen als MP3-Webradio über Icecast bereitstellen.
+configuration:
+  airplay_name:
+    name: AirPlay-Name
+    description: So erscheint der Empfänger in Music Assistant und auf iPhones. Wird auch als Sendername im Icecast-Stream verwendet.
+  icecast_port:
+    name: Icecast-Port
+    description: Port, unter dem das Radio den Stream abruft (Standard 8000).
+  mount:
+    name: Mountpoint
+    description: Dateiname im Stream-Pfad. Mit "musik.mp3" lautet die URL http://HA-IP:8000/musik.mp3.
+  art_port:
+    name: Cover-Stream-Port
+    description: HTTP-Port für den experimentellen Stream mit ID3/APIC und ICY.
+  bitrate:
+    name: MP3-Bitrate (kbit/s)
+    description: Höhere Bitrate klingt besser, braucht aber mehr WLAN-Bandbreite am Radio.
+  ignore_volume:
+    name: Lautstärke von AirPlay ignorieren
+    description: Spielt immer mit voller Lautstärke, egal was in Music Assistant eingestellt ist. Die Lautstärke regelst du dann am Radio.
+  own_mdns:
+    name: Eigenen Avahi-Dienst starten
+    description: Nur aktivieren, wenn der Empfänger nicht in Music Assistant auftaucht, weil auf dem Host kein Avahi läuft.
+  icecast_admin_user:
+    name: Icecast-Admin-Benutzer
+    description: Benutzername für die Icecast-Verwaltung unter http://HA-IP:8000/admin/ (Standard admin).
+  icecast_admin_password:
+    name: Icecast-Admin-Passwort
+    description: Leer lassen, dann wird bei jedem Start ein zufälliges Passwort erzeugt und die Verwaltung ist praktisch gesperrt.
+  icecast_source_password:
+    name: Icecast-Source-Passwort
+    description: Mit diesem Passwort können sich andere Programme als Stream-Quelle anmelden (Benutzer source). Leer lassen, wenn nur der AirPlay-Stream laufen soll.
